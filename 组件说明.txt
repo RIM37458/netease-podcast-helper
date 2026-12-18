@@ -1,10 +1,13 @@
-﻿本工具在本地调用独立组件。对应许可、源代码与项目说明见下列位置。
+﻿下载组件 yt-dlp 2026.08.19
+Windows x64 独立可执行文件按 GPLv3 或后续版本提供，许可全文见 GPL-3.0.txt。
+源代码 https://github.com/yt-dlp/yt-dlp/releases/download/2026.08.19/yt-dlp.tar.gz
+构建说明和依赖 https://github.com/yt-dlp/yt-dlp/tree/2026.08.19
+发行说明 https://github.com/yt-dlp/yt-dlp/releases/tag/2026.08.19
 
-yt-dlp 2026.08.19  https://github.com/yt-dlp/yt-dlp/releases/tag/2026.08.19
-https://github.com/yt-dlp/yt-dlp/blob/2026.08.19/LICENSE
 FFmpeg / FFprobe N-126374-g089a48eb36 (yt-dlp FFmpeg builds) 见 FFmpeg-LICENSE.txt
-https://github.com/yt-dlp/FFmpeg-Builds   https://github.com/FFmpeg/FFmpeg/tree/089a48eb36
-Python 3.12 见 CPU/LICENSE.txt  https://www.python.org/
+https://github.com/yt-dlp/FFmpeg-Builds/tree/8267213e26c1031621e6e1210fe3aa4867214f6a
+https://github.com/FFmpeg/FFmpeg/tree/089a48eb36
+Python 3.12.16 见 CPU/LICENSE.txt  https://github.com/python/cpython/tree/v3.12.16
 Demucs 4.0.1 与 htdemucs  https://github.com/facebookresearch/demucs
 PyTorch 与 torchaudio 2.6.0 CPU  https://github.com/pytorch/pytorch  https://github.com/pytorch/audio
 Python 依赖的许可和元数据在 CPU/Lib/site-packages 的相应 dist-info 目录内。

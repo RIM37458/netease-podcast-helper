@@ -6,20 +6,22 @@
 
 [版本说明与校验值](https://github.com/RIM37458/netease-podcast-helper/releases/latest) · [操作手册](使用说明.txt) · [问题反馈](https://github.com/RIM37458/netease-podcast-helper/issues)
 
-## 选择版本
+## 下载便携版
 
-| Windows 下载 | 适用场景 | 需要自行准备 |
+下载下表中的任意一个 ZIP，**完整解压后双击 `启动器.exe`**。两个版本均已包含所需工具，无需安装 Python、配置环境变量或另行下载模型。
+
+| Windows x64 下载 | 适用场景 | 随包组件 |
 | --- | --- | --- |
-| [极简版](https://github.com/RIM37458/netease-podcast-helper/releases/latest/download/podcast-lite-win-x64.zip) | 解析分享链接，下载节目或歌曲 | yt-dlp |
-| [完整版](https://github.com/RIM37458/netease-podcast-helper/releases/latest/download/podcast-full-win-x64.zip) | 批量整理、调整队列、校验音频，按需进行四轨分离 | yt-dlp、FFmpeg、FFprobe，分轨环境可选 |
+| [极简版 · 约 17 MB](https://github.com/RIM37458/netease-podcast-helper/releases/latest/download/podcast-lite-win-x64.zip) | 解析链接，下载播客或歌曲 | yt-dlp |
+| [完整版 · 约 327 MB](https://github.com/RIM37458/netease-podcast-helper/releases/latest/download/podcast-full-win-x64.zip) | 批量整理、校验音频和离线四轨分离 | yt-dlp、FFmpeg、FFprobe、Python、Demucs 和模型 |
 
-两个版本均适用于 Windows 10 / 11 x64 和 .NET Framework 4.8。请将下载的压缩包分别解压到可写目录。**发布包不含第三方运行组件**，请先按照下文配置再启动。仓库提供完整版源码，极简版仅提供编译好的启动器。程序未经数字签名。
+适用于 Windows 10 / 11 x64，系统需要具备 .NET Framework 4.8。程序未经数字签名。GitHub 自动生成的 `Source code` 压缩包仅包含完整版源代码。极简版提供已编译的启动器。
 
 ## 首次使用
 
-1. 在 `启动器.exe` 旁边找到或新建 `程序` 文件夹。将 [yt-dlp 的 Windows x64 版本](https://github.com/yt-dlp/yt-dlp/releases/download/2026.08.19/yt-dlp.exe) 保存为 `程序\yt-dlp.exe`。
-2. 完整版还需要从 [FFmpeg 构建包](https://github.com/yt-dlp/FFmpeg-Builds/releases) 中取出 `ffmpeg.exe` 和 `ffprobe.exe`，一起放入 `程序` 文件夹。
-3. 双击 `启动器.exe`，粘贴分享链接，点击「解析链接」。选择有权下载的音频后加入队列并开始下载。
+1. 选择一个版本，右键单击下载的 ZIP，选择「全部解压」。建议解压到可写的短路径，例如 `D:\播客`。两个版本请分开存放。
+2. 打开解压后的文件夹，双击 `启动器.exe`。请保留同级的 `程序` 文件夹。不要直接在压缩包预览中启动，也不要单独移动启动器。
+3. 粘贴网易云音乐的节目或歌曲分享链接，点击「解析链接」。选择要保存的音频并启动下载。极简版文件保存在 `下载`，完整版文件保存在 `原音频`。
 
 请只处理获得授权且平台允许下载的内容。登录、付费或地区限制可能导致下载失败。队列文件可能包含本机路径和任务记录，分享程序时请使用干净的发布包。
 
@@ -34,13 +36,7 @@
 
 ### 将本地录音或音乐分成四轨
 
-配置好分轨环境后，点击「本地音频分轨」，选择 MP3、WAV、FLAC、OGG 或 AIFF 文件，再开始队列。程序保留本地原件，并在 `四轨` 下生成 `vocals.wav`、`drums.wav`、`bass.wav` 和 `other.wav`。每分钟音频约需 85 MB 输出空间。模型分离的音轨可能出现串音或失真。
-
-## 配置分轨环境（可选）
-
-只下载音频时无需配置 Python。要分轨，请将独立的 Python 3.12 x64 环境放在 `程序\CPU`，确保解释器为 `程序\CPU\python.exe`。在该环境中安装 Demucs 4.0.1、PyTorch 和 torchaudio 2.6.0 CPU 版、NumPy 及 SoundFile。组件来源见 [组件说明](组件说明.txt)。
-
-仅使用可信来源的官方 `htdemucs` 模型。模型文件应位于 `程序\CPU\models\hub\checkpoints\955717e8-8726e21a.th`。在界面中选择「本地音频分轨」或勾选队列中的「分轨」。结果保存在 `四轨` 文件夹。详细操作见 [使用说明](使用说明.txt)。
+点击「本地音频分轨」，选择 MP3、WAV、FLAC、OGG 或 AIFF 文件，再开始队列。程序保留本地原件，并在 `四轨` 下生成 `vocals.wav`、`drums.wav`、`bass.wav` 和 `other.wav`。每分钟音频约需 85 MB 输出空间。模型分离的音轨可能出现串音或失真。
 
 ## 从源码构建完整版
 
@@ -50,4 +46,4 @@
 .\build.ps1
 ```
 
-构建脚本使用 .NET Framework 自带的 C# 编译器生成 `Release\启动器.exe`，并复制说明文件及分轨脚本。按上面的步骤把所需组件放入 `Release\程序` 后即可启动。
+脚本使用 .NET Framework 的 C# 编译器生成 `Release\启动器.exe`，并复制说明和分轨脚本。将同一版本的完整版便携包解压到新目录，将 `Release` 中的内容复制到该目录并覆盖同名文件，即可用自行编译的启动器运行。运行依赖及来源见 [组件说明](组件说明.txt)。
